@@ -576,3 +576,142 @@ td {
     flex-direction: column;
   }
 }
+
+/* Sales & Billing module */
+.billing-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(330px, .9fr);
+  gap: 20px;
+  align-items: start;
+}
+.billing-products, .bill-panel, .sales-history { min-width: 0; }
+.billing-product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.billing-product {
+  border: 1px solid #e5eaf2;
+  background: #fff;
+  border-radius: 10px;
+  padding: 15px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  cursor: pointer;
+  color: #17243c;
+  text-align: left;
+  transition: .2s ease;
+}
+.billing-product:hover { border-color: #2563eb; box-shadow: 0 5px 16px #2563eb18; transform: translateY(-2px); }
+.billing-product-icon { font-size: 25px; }
+.billing-product > span:not(.billing-product-icon) { color: #2563eb; font-weight: 700; }
+.billing-product small { color: #8491a5; }
+.billing-product b { color: #2563eb; font-size: 11px; margin-top: 4px; }
+.field-label { display: block; color: #475569; font-size: 12px; font-weight: 700; margin: 14px 0 7px; }
+.bill-table { min-width: 420px; }
+.bill-unit-price { display: block; color: #94a3b8; font-size: 10px; margin-top: 4px; }
+.quantity-input { width: 55px; padding: 7px; border: 1px solid #cbd5e1; border-radius: 6px; }
+.bill-total { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e8edf4; margin-top: 18px; padding: 18px 0; color: #475569; }
+.bill-total strong { font-size: 24px; color: #17243c; }
+.complete-sale-button, .clear-cart-button { width: 100%; margin-top: 8px; }
+.primary-button:disabled, .secondary-button:disabled { opacity: .45; cursor: not-allowed; }
+.empty-note { color: #94a3b8; text-align: center; padding: 22px; }
+.sales-history { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .billing-layout { grid-template-columns: 1fr; }
+  .sales-history { grid-column: auto; }
+}
+
+
+/* Customers module */
+.customers-page { display: flex; flex-direction: column; gap: 22px; }
+.customer-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.customer-list-card, .purchase-history-card { min-width: 0; }
+.customer-heading { align-items: center; }
+.customer-since { display: block; color: #94a3b8; font-size: 11px; margin-top: 4px; }
+.customer-actions { white-space: nowrap; }
+.customer-actions button { margin-right: 5px; }
+.customer-modal textarea { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 7px; font: inherit; resize: vertical; outline-color: #2563eb; }
+.purchase-history-card { margin-top: 0; }
+@media (max-width: 850px) {
+  .customer-summary-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 650px) {
+  .customer-summary-grid { grid-template-columns: 1fr; }
+  .customer-heading { align-items: flex-start; flex-direction: column; }
+  .customer-actions { white-space: normal; }
+}
+
+
+/* Reports & Analytics */
+.reports-page { display: flex; flex-direction: column; gap: 22px; }
+.reports-intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.reports-intro h2 { margin: 0 0 6px; color: #172b4d; font-size: 21px; }
+.reports-intro p { margin: 0; color: #718096; font-size: 13px; }
+.report-period { background: #eaf2ff; color: #2563eb; border: 1px solid #d8e6ff; padding: 9px 14px; border-radius: 9px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.reports-summary-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.reports-summary-grid .stat-card { min-width: 0; }
+.reports-main-grid, .reports-bottom-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 18px; }
+.report-chart-card, .payment-report-card { min-width: 0; }
+.sales-chart { height: 230px; display: flex; align-items: stretch; gap: 12px; padding: 18px 8px 0; border-bottom: 1px solid #e9eef5; }
+.sales-chart-column { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 9px; }
+.sales-chart-value { height: 18px; font-size: 10px; color: #64748b; white-space: nowrap; }
+.sales-chart-track { height: 165px; width: min(100%, 38px); display: flex; align-items: flex-end; background: #f1f5fb; border-radius: 8px 8px 3px 3px; overflow: hidden; }
+.sales-chart-bar { width: 100%; min-height: 0; background: linear-gradient(180deg, #60a5fa, #2563eb); border-radius: 7px 7px 2px 2px; transition: height .25s ease; }
+.sales-chart-column > strong { color: #64748b; font-size: 11px; padding-bottom: 10px; }
+.chart-footnote { margin: 12px 0 0; color: #94a3b8; font-size: 11px; }
+.payment-report-row { display: grid; grid-template-columns: 1fr auto; gap: 9px 12px; margin: 20px 0; align-items: center; }
+.payment-report-info { display: flex; flex-direction: column; gap: 4px; }
+.payment-report-info strong, .payment-report-row > strong { color: #243b5a; font-size: 13px; }
+.payment-report-info span { color: #94a3b8; font-size: 11px; }
+.payment-report-track { grid-column: 1 / -1; height: 8px; background: #eef2f7; border-radius: 20px; overflow: hidden; }
+.payment-report-fill { height: 100%; border-radius: 20px; background: #3b82f6; }
+.payment-fill-1 { background: #14b8a6; }
+.payment-fill-2 { background: #8b5cf6; }
+.payment-fill-3 { background: #f59e0b; }
+.reports-bottom-grid { grid-template-columns: 1fr 1fr; }
+.text-action { border: 0; background: transparent; color: #2563eb; font-weight: 700; cursor: pointer; font-size: 12px; }
+@media (max-width: 1050px) {
+  .reports-summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .reports-main-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .reports-bottom-grid { grid-template-columns: 1fr; }
+  .reports-intro { align-items: flex-start; flex-direction: column; }
+  .sales-chart { gap: 5px; }
+  .sales-chart-value { font-size: 8px; }
+}
+.user-profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.user-profile-details strong {
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.user-profile-details small {
+  color: #b8c7dc;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.logout-button {
+  border: none;
+  background: transparent;
+  color: #ffb4b4;
+  text-align: left;
+  padding: 4px 0;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.logout-button:hover {
+  color: #ffffff;
+}
