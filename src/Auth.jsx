@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import "./Auth.css";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "https://backend-git-main-venugopalbacha7-7949.vercel.app";
 
 export default function Auth({ onLogin }) {
   const [mode, setMode] = useState("login");
