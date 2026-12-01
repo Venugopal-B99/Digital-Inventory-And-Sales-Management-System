@@ -1,4 +1,3 @@
-
 from fastapi import FastAPI, Depends, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
@@ -7,11 +6,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.database import Base, engine, get_db
 from app.models import User
-from app.auth import (
-    hash_password,
-    verify_password,
-    create_access_token
-)
+from app.auth import hash_password, verify_password, create_access_token
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -23,7 +18,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        "https://stockflow-venugopal-2026.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -51,20 +47,13 @@ def home():
 def signup(data: SignupRequest, db: Session = Depends(get_db)):
     email = str(data.email).lower()
 
-    existing_user = db.query(User).filter(
-        User.email == email
-    ).first()
+    existing_user = db.query(User).filter(User.email == email).first()
 
     if existing_user:
-        raise HTTPException(
-            status_code=409,
-            detail="Email is already registered"
-        )
+        raise HTTPException(status_code=409, detail="Email is already registered")
 
     user = User(
-        name=data.name.strip(),
-        email=email,
-        password_hash=hash_password(data.password)
+        name=data.name.strip(), email=email, password_hash=hash_password(data.password)
     )
 
     db.add(user)
@@ -74,10 +63,7 @@ def signup(data: SignupRequest, db: Session = Depends(get_db)):
         db.refresh(user)
     except IntegrityError:
         db.rollback()
-        raise HTTPException(
-            status_code=409,
-            detail="Email is already registered"
-        )
+        raise HTTPException(status_code=409, detail="Email is already registered")
 
     token = create_access_token(user.id)
 
@@ -85,11 +71,7 @@ def signup(data: SignupRequest, db: Session = Depends(get_db)):
         "message": "Account created successfully",
         "access_token": token,
         "token_type": "bearer",
-        "user": {
-            "id": user.id,
-            "name": user.name,
-            "email": user.email
-        }
+        "user": {"id": user.id, "name": user.name, "email": user.email},
     }
 
 
@@ -97,24 +79,13 @@ def signup(data: SignupRequest, db: Session = Depends(get_db)):
 def login(data: LoginRequest, db: Session = Depends(get_db)):
     email = str(data.email).lower()
 
-    user = db.query(User).filter(
-        User.email == email
-    ).first()
+    user = db.query(User).filter(User.email == email).first()
 
-    if not user or not verify_password(
-        data.password,
-        user.password_hash
-    ):
-        raise HTTPException(
-            status_code=401,
-            detail="Incorrect email or password"
-        )
+    if not user or not verify_password(data.password, user.password_hash):
+        raise HTTPException(status_code=401, detail="Incorrect email or password")
 
     if not user.is_active:
-        raise HTTPException(
-            status_code=403,
-            detail="Account is disabled"
-        )
+        raise HTTPException(status_code=403, detail="Account is disabled")
 
     token = create_access_token(user.id)
 
@@ -122,9 +93,5 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
         "message": "Login successful",
         "access_token": token,
         "token_type": "bearer",
-        "user": {
-            "id": user.id,
-            "name": user.name,
-            "email": user.email
-        }
+        "user": {"id": user.id, "name": user.name, "email": user.email},
     }
